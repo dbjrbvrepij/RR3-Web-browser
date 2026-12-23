@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#101827">
+  <meta name="description" content="Royal Roll — a polished Ludo experience for your crew.">
+  <title>Royal Roll — The Private Ludo Club</title>
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./icons/royal-roll-192.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="./icons/royal-roll-192.png">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="./" aria-label="Royal Roll home">
+        <span class="brand-mark">♛</span>
+        <span class="brand-copy"><b>ROYAL ROLL</b><small>THE PRIVATE LUDO CLUB</small></span>
+      </a>
+      <nav class="main-nav" aria-label="Main navigation">
+        <button class="nav-link active" data-tab="play">Play</button>
+        <button class="nav-link" data-tab="howto">How to play</button>
+        <button class="nav-link" data-tab="about">About</button>
+      </nav>
+      <div class="top-actions">
+        <span id="connection" class="connection-pill"><i></i> Local save ready</span>
+        <button id="installButton" class="install-button">Install app</button>
+        <button id="profileButton" class="profile-button" aria-label="Account and profile">A</button>
+      </div>
+    </header>
+
+    <main>
+      <section id="playView" class="view">
+        <section class="hero-grid">
+          <div class="hero-copy">
+            <div class="eyebrow"><span></span> YOUR TABLE. YOUR RULES.</div>
+            <h1>Every roll has<br><em>a story.</em></h1>
+            <p class="hero-subtitle">Bring your crew together for the classic race home, wrapped in a Royal Roll experience.</p>
+            <div class="hero-actions">
+              <button id="startGame" class="primary-button">Start a game <span>↗</span></button>
+              <button id="resumeGame" class="secondary-button" hidden>Resume match</button>
+            </div>
+            <div class="hero-footnote"><span class="status-dot"></span> Plays in Chrome · Saves your match automatically</div>
+          </div>
+          <div class="hero-art" aria-label="Royal Roll board preview">
+            <div class="art-glow"></div>
+            <div class="art-board">
+              <div class="art-quadrant art-red"><span class="art-token"></span><span class="art-token"></span><span class="art-token"></span><span class="art-token"></span></div>
+              <div class="art-quadrant art-green"><span class="art-token"></span><span class="art-token"></span><span class="art-token"></span><span class="art-token"></span></div>
+              <div class="art-cross"><span>♛</span></div>
+              <div class="art-quadrant art-blue"><span class="art-token"></span><span class="art-token"></span><span class="art-token"></span><span class="art-token"></span></div>
+              <div class="art-quadrant art-gold"><span class="art-token"></span><span class="art-token"></span><span class="art-token"></span><span class="art-token"></span></div>
+            </div>
+            <div class="floating-die">⚄</div>
+            <div class="art-caption">THE ROYAL TABLE <span>EST. MMXXVI</span></div>
+          </div>
+        </section>
+
+        <section class="setup-section" id="gameSetup">
+          <div class="section-heading">
+            <div><div class="eyebrow">SET UP YOUR MATCH</div><h2>Choose your <em>game.</em></h2></div>
+            <div class="step-label">01 <span>/</span> 03</div>
+          </div>
+          <div class="mode-grid" role="group" aria-label="Choose a game mode">
+            <button class="mode-card selected" data-mode="classic" aria-pressed="true">
+              <span class="mode-icon classic-icon">♛</span><span class="mode-name">Classic</span><span class="mode-description">The familiar race. Take your time and play your way.</span><span class="mode-meta">STANDARD RULES</span><span class="mode-check">✓</span>
+            </button>
+            <button class="mode-card" data-mode="quick" aria-pressed="false">
+              <span class="mode-icon quick-icon">ϟ</span><span class="mode-name">Quick</span><span class="mode-description">A brisker table with a shorter turn clock.</span><span class="mode-meta">15 SECOND TURNS</span><span class="mode-check">✓</span>
+            </button>
+            <button class="mode-card" data-mode="custom" aria-pressed="false">
+              <span class="mode-icon custom-icon">⚙</span><span class="mode-name">Custom</span><span class="mode-description">Set the rules, timer and bonuses for your crew.</span><span class="mode-meta">YOUR RULES</span><span class="mode-check">✓</span>
+            </button>
+          </div>
+
+          <div class="configuration-panel">
+            <div class="configuration-top"><div><div class="eyebrow">TABLE CONFIGURATION</div><h3>Who's playing?</h3></div><div class="player-count" role="group" aria-label="Number of players">
+              <button data-players="2" aria-pressed="false">2</button><button data-players="3" aria-pressed="false">3</button><button data-players="4" class="selected" aria-pressed="true">4</button>
+            </div></div>
+            <div class="config-bottom">
+              <div class="player-preview" id="playerPreview"><span class="seat red-seat"></span><span class="seat green-seat"></span><span class="seat yellow-seat"></span><span class="seat blue-seat"></span><span>4 seats at the table</span></div>
+              <div class="rules-summary" id="rulesSummary">Standard Ludo rules · No turn timer</div>
+              <button id="customizeSettings" class="text-action">Game settings <span>↗</span></button>
+            </div>
+          </div>
+
+          <div class="play-options">
+            <div class="play-option-card"><div class="option-symbol">⌂</div><div><b>Play on this device</b><p>Take turns on one screen. Perfect for a quick local match.</p></div><span class="option-tag">AVAILABLE</span></div>
+            <div class="play-option-card online-card"><div class="option-symbol">◎</div><div class="online-card-copy"><b>Private online room</b><p>Invite friends to a private table. Each player joins on their own phone.</p><div class="online-actions"><button id="createRoomButton" class="small-primary">Create room</button><div class="join-code"><input id="joinRoomCode" inputmode="numeric" maxlength="6" placeholder="6-digit code" aria-label="Room code"><button id="joinRoomButton" class="small-secondary">Join</button></div></div><small id="onlineStatus" class="online-status">Sign in to create or join a room.</small></div><span class="option-tag soon">ONLINE</span></div>
+          </div>
+        </section>
+
+        <section class="feature-strip"><div><span>✦</span><b>Made for your crew</b><small>2–4 local players</small></div><div><span>◷</span><b>Pick up where you left</b><small>Automatic local saves</small></div><div><span>♜</span><b>Play your way</b><small>Classic, Quick & Custom</small></div></section>
+      </section>
+
+      <section id="howtoView" class="view text-view" hidden>
+        <div class="eyebrow">THE BASICS</div><h1>How to <em>play.</em></h1>
+        <div class="howto-grid">
+          <article><span>01</span><h3>Roll a six</h3><p>Bring a token out of your yard when the rules require a six.</p></article>
+          <article><span>02</span><h3>Move around</h3><p>Choose one of your highlighted tokens and follow the path around the board.</p></article>
+          <article><span>03</span><h3>Watch your rivals</h3><p>Capture opposing tokens when the square is not protected by a safe space.</p></article>
+          <article><span>04</span><h3>Reach home</h3><p>Bring all four tokens into your home lane and finish with the selected rules.</p></article>
+        </div>
+        <button class="primary-button" data-go-play>Back to game setup <span>↗</span></button>
+      </section>
+      <section id="aboutView" class="view text-view" hidden>
+        <div class="eyebrow">A NEW TABLE FOR AN OLD FAVOURITE</div><h1>Welcome to <em>Royal Roll.</em></h1>
+        <p class="about-copy">Royal Roll is an original browser-based Ludo project. Its visual style, interface, code and game assets are being developed for Royal Roll; this is not an official Ludo King product.</p>
+        <div class="notice-card"><b>Current build</b><p>Local practice, account sign-in, private room creation/joining, server-validated dice and moves, reconnect, admin controls and player cosmetics are included in this source release. Online features become active after the Firebase project is configured and deployed.</p></div>
+        <button class="primary-button" data-go-play>Back to game setup <span>↗</span></button>
+      </section>
+
+      <section id="gameView" class="view game-view" hidden>
+        <div class="game-topline"><button id="exitGame" class="back-button">← Lobby</button><div class="match-title"><span class="live-dot"></span><span id="matchModeLabel">CLASSIC TABLE</span><small id="matchIdLabel">LOCAL MATCH</small></div><button id="pauseButton" class="icon-button" aria-label="Pause game">Ⅱ</button></div>
+        <div class="match-layout">
+          <div class="board-column"><div id="seatBar" class="seat-bar"></div><div class="board-frame"><div id="board" class="board" aria-label="Ludo board"></div></div><div class="board-hint" id="boardHint">Roll the dice to begin your turn.</div></div>
+          <aside class="match-sidebar">
+            <div class="turn-card panel-card"><div class="eyebrow">NOW PLAYING</div><div class="turn-person"><span id="turnAvatar" class="turn-avatar"></span><div><b id="turnPlayer">Red</b><small id="turnSubtext">Your turn</small></div></div><div class="dice-stage"><button id="diceButton" class="dice-button" aria-label="Roll dice"><span id="diceFace">⚄</span></button><div class="dice-copy"><b id="dicePrompt">Ready to roll?</b><small id="diceDetail">Tap the dice to play your turn.</small></div></div><button id="rollButton" class="primary-button roll-button">Roll dice <span>↗</span></button><div id="gameMessage" class="game-message" aria-live="polite">Good luck. Bring all four tokens home.</div></div>
+            <div class="players-card panel-card"><div class="card-heading"><b>Players</b><span id="playersCountLabel">4 SEATS</span></div><div id="playersList" class="match-players"></div></div>
+            <div class="match-tools"><button id="rulesButton" class="tool-button">ⓘ <span>Rules</span></button><button id="soundButton" class="tool-button" aria-pressed="true">♫ <span>Sound on</span></button><button id="matchSettingsButton" class="tool-button">⚙ <span>Settings</span></button></div>
+          </aside>
+        </div>
+      </section>
+    </main>
+    <footer><span>ROYAL ROLL</span><i>•</i> THE PRIVATE LUDO CLUB <small>AN ORIGINAL BROWSER GAME</small></footer>
+  </div>
+
+  <dialog id="settingsDialog" class="modal">
+    <form method="dialog" class="modal-inner" id="settingsForm">
+      <div class="modal-head"><div><div class="eyebrow">MAKE IT YOURS</div><h2>Game <em>settings.</em></h2></div><button class="close-button" value="cancel" aria-label="Close">×</button></div>
+      <div class="settings-scroll">
+        <div class="setting-group"><div class="setting-group-title">TURN & ENTRY</div>
+          <label class="setting-row"><span><b>Roll a six to leave base</b><small>Require a six before a token can enter the track.</small></span><input type="checkbox" id="sixToStart"><i class="switch"></i></label>
+          <label class="setting-row"><span><b>Extra turn on six</b><small>Roll again after rolling a six.</small></span><input type="checkbox" id="extraTurnOnSix"><i class="switch"></i></label>
+          <label class="setting-row"><span><b>Three consecutive sixes</b><small>Choose what happens after three sixes in a row.</small></span><select id="threeSixRule"><option value="forfeit">Forfeit the turn</option><option value="none">No penalty</option></select></label>
+          <label class="setting-row"><span><b>Turn timer</b><small>Time allowed for each player's turn.</small></span><select id="turnTimer"><option value="0">Off</option><option value="15">15 seconds</option><option value="30">30 seconds</option><option value="45">45 seconds</option><option value="60">60 seconds</option></select></label>
+        </div>
+        <div class="setting-group"><div class="setting-group-title">MOVES & BONUSES</div>
+          <label class="setting-row"><span><b>Capture opponents</b><small>Land on an exposed rival token to send it home.</small></span><input type="checkbox" id="capture"><i class="switch"></i></label>
+          <label class="setting-row"><span><b>Bonus turn on capture</b><small>Take another turn after a capture.</small></span><input type="checkbox" id="bonusCapture"><i class="switch"></i></label>
+          <label class="setting-row"><span><b>Bonus turn on home entry</b><small>Take another turn when a token reaches home.</small></span><input type="checkbox" id="bonusHome"><i class="switch"></i></label>
+          <label class="setting-row"><span><b>Exact roll to finish</b><small>Roll the exact number needed to reach the final home square.</small></span><input type="checkbox" id="exactFinish"><i class="switch"></i></label>
+        </div>
+        <div class="setting-group"><div class="setting-group-title">BOARD RULES</div>
+          <label class="setting-row"><span><b>Safe squares</b><small>Protect tokens on marked safe squares.</small></span><input type="checkbox" id="safeSquares"><i class="switch"></i></label>
+          <label class="setting-row"><span><b>Blockades</b><small>Two same-colour tokens block rivals from passing.</small></span><input type="checkbox" id="blockades"><i class="switch"></i></label>
+        </div>
+      </div>
+      <div class="modal-actions"><button type="button" id="resetSettings" class="secondary-button">Reset defaults</button><button type="button" id="applySettings" class="primary-button">Apply settings <span>✓</span></button></div>
+    </form>
+  </dialog>
+
+  <dialog id="pauseDialog" class="modal compact-modal"><div class="modal-inner"><div class="modal-head"><div><div class="eyebrow">TAKE A BREATHER</div><h2>Game <em>paused.</em></h2></div><button class="close-button" id="closePause" aria-label="Close">×</button></div><p class="modal-copy">Your match is saved on this device. Switching apps won't erase this local match.</p><div class="pause-actions"><button id="resumeButton" class="primary-button">Resume match <span>↗</span></button><button id="pauseSettings" class="secondary-button">Game settings</button><button id="quitButton" class="danger-button">Exit to lobby</button></div></div></dialog>
+
+  <dialog id="rulesDialog" class="modal compact-modal"><div class="modal-inner"><div class="modal-head"><div><div class="eyebrow">QUICK REFERENCE</div><h2>How to <em>win.</em></h2></div><button class="close-button" id="closeRules" aria-label="Close">×</button></div><ul class="rules-list"><li>Roll a six to bring a token out of base when that rule is enabled.</li><li>Move a token forward by the number shown on the dice.</li><li>Capture opponents on unprotected squares when capture is enabled.</li><li>Marked safe squares protect tokens from capture.</li><li>Bring all four tokens into home to win the match.</li></ul></div></dialog>
+
+  <dialog id="winnerDialog" class="modal compact-modal"><div class="modal-inner winner-inner"><div class="winner-crown">♛</div><div class="eyebrow">THE TABLE HAS A CHAMPION</div><h2 id="winnerTitle">Red <em>wins!</em></h2><p class="modal-copy">All four tokens have made it home. Nicely played.</p><button id="playAgain" class="primary-button">Play again <span>↗</span></button><button id="winnerLobby" class="secondary-button">Back to lobby</button></div></dialog>
+
+  <dialog id="authDialog" class="modal compact-modal"><div class="modal-inner"><div class="modal-head"><div><div class="eyebrow">YOUR ROYAL ROLL ACCOUNT</div><h2 id="authTitle">Welcome <em>back.</em></h2></div><button class="close-button" data-close-dialog="authDialog">×</button></div><p class="modal-copy">An account is required for private online rooms, saved profiles and cross-device reconnect.</p><label class="form-field" id="usernameField">Username<input id="authUsername" maxlength="18" autocomplete="nickname" placeholder="Choose a username"></label><label class="form-field">Email<input id="authEmail" type="email" autocomplete="email" placeholder="you@example.com"></label><label class="form-field">Password<input id="authPassword" type="password" minlength="8" autocomplete="current-password" placeholder="At least 8 characters"></label><div class="auth-actions"><button id="signInButton" class="primary-button">Sign in</button><button id="createAccountButton" class="secondary-button">Create account</button><button id="googleSignInButton" class="secondary-button">Continue with Google</button><button id="resetPasswordButton" class="text-action">Forgot password?</button><button id="resendVerificationButton" class="text-action">Resend verification email</button></div><p id="authMessage" class="form-message" aria-live="polite"></p></div></dialog>
+  <dialog id="roomDialog" class="modal compact-modal"><div class="modal-inner"><div class="modal-head"><div><div class="eyebrow">PRIVATE TABLE</div><h2>Room <em id="roomCodeHeading">------</em></h2></div><button class="close-button" data-close-dialog="roomDialog">×</button></div><p class="modal-copy">Share this six-digit code with your friends. Only invited players can join.</p><div class="room-code-box"><strong id="roomCodeValue">------</strong><button id="copyRoomCode" class="secondary-button">Copy code</button></div><div id="roomPlayers" class="room-players"></div><div class="room-actions"><button id="readyButton" class="primary-button">I'm ready</button><button id="startRoomButton" class="secondary-button" hidden>Start match</button><button id="returnToMatchButton" class="secondary-button" hidden>Return to match</button><button id="leaveRoomButton" class="danger-button">Leave room</button></div><p id="roomMessage" class="form-message" aria-live="polite">Waiting for players…</p></div></dialog>
+  <dialog id="profileDialog" class="modal compact-modal"><div class="modal-inner"><div class="modal-head"><div><div class="eyebrow">PLAYER PROFILE</div><h2>Your <em>account.</em></h2></div><button class="close-button" data-close-dialog="profileDialog">×</button></div><div id="profileSummary" class="profile-summary">Not signed in</div><div class="cosmetic-section"><h3>Player avatar</h3><p class="modal-copy">Upload a square avatar for your player profile and room seat.</p><input id="avatarFile" type="file" accept="image/png,image/jpeg,image/webp"><button id="uploadAvatarButton" class="secondary-button">Upload avatar</button></div><div class="cosmetic-section"><h3>Custom dice skin</h3><p class="modal-copy">Choose a picture. Royal Roll crops it to a square and compresses it before upload.</p><input id="diceSkinFile" type="file" accept="image/png,image/jpeg,image/webp"><div id="diceSkinPreview" class="dice-skin-preview"><span>⚄</span></div><p class="modal-copy">The pip stays over your image so the dice result remains clear. The image is center-cropped to a square.</p><button id="uploadDiceSkinButton" class="secondary-button">Upload dice skin</button></div><div class="cosmetic-section"><h3>Six celebration video</h3><p class="modal-copy">Choose a short video and select the start point. The backend creates a five-second, compressed clip.</p><input id="celebrationFile" type="file" accept="video/mp4,video/webm,video/quicktime"><label class="form-field">Clip start (seconds)<input id="celebrationStart" type="number" min="0" max="600" step="0.5" value="0"></label><video id="celebrationPreview" controls playsinline hidden></video><button id="uploadCelebrationButton" class="secondary-button">Upload celebration</button><p id="cosmeticMessage" class="form-message"></p></div><div class="cosmetic-section admin-entry"><h3>Admin access</h3><p class="modal-copy">Redeem your one-time administrator invitation. Admin permissions are verified and stored by the backend.</p><label class="form-field">Referral code<input id="adminReferralCode" inputmode="numeric" maxlength="12" autocomplete="one-time-code" placeholder="Enter referral code"></label><button id="redeemAdminButton" class="secondary-button">Activate admin</button><button id="openAdminButton" class="primary-button" hidden>Open admin panel</button><p id="adminMessage" class="form-message"></p></div><button id="signOutButton" class="danger-button">Sign out</button></div></dialog>
+  <dialog id="adminDialog" class="modal compact-modal"><div class="modal-inner"><div class="modal-head"><div><div class="eyebrow">ROYAL ROLL CONTROL</div><h2>Admin <em>console.</em></h2></div><button class="close-button" data-close-dialog="adminDialog">×</button></div><p class="modal-copy">Force one player's next dice roll. The override is consumed once by the server and written to the audit log.</p><label class="form-field">Active room code<input id="adminRoomCode" inputmode="numeric" maxlength="6" placeholder="Enter room code"></label><button id="loadAdminRoomButton" class="secondary-button">Load room players</button><label class="form-field">Target player<select id="adminTargetPlayer"><option value="">Load a room first</option></select></label><label class="form-field">Next dice result<select id="adminDiceValue"><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option></select></label><button id="forceDiceButton" class="primary-button">Force next roll once</button><button id="loadAuditButton" class="text-action">View recent admin actions</button><div id="adminAudit" class="admin-audit"></div><p id="adminConsoleMessage" class="form-message"></p></div></dialog>
+  <div id="celebrationOverlay" class="celebration-overlay" hidden><div class="celebration-card"><button id="closeCelebration" class="celebration-close">×</button><div class="eyebrow">SIX ON THE DICE!</div><b id="celebrationPlayer">A royal six!</b><video id="celebrationVideo" playsinline muted></video><button id="unmuteCelebration" class="secondary-button celebration-audio-button">Unmute celebration</button></div></div>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script type="module" src="./app.js"></script>
+</body>
+</html>

@@ -1,0 +1,26 @@
+rules_version = '2';
+service firebase.storage {
+  match /b/{bucket}/o {
+    function signedIn() { return request.auth != null; }
+    function owns(uid) { return signedIn() && request.auth.uid == uid; }
+    match /users/{uid}/cosmetics/avatar.webp {
+      allow read: if signedIn();
+      allow write: if owns(uid) && request.resource.size < 512 * 1024
+        && request.resource.contentType == 'image/webp';
+    }
+    match /users/{uid}/cosmetics/dice-skin.webp {
+      allow read: if signedIn();
+      allow write: if owns(uid) && request.resource.size < 1024 * 1024
+        && request.resource.contentType == 'image/webp';
+    }
+    match /users/{uid}/cosmetics/celebration.mp4 {
+      allow read: if signedIn();
+      allow write: if false; // Created only by the trusted video-processing function.
+    }
+    match /users/{uid}/uploads/celebration/{fileName} {
+      allow read: if owns(uid);
+      allow write: if owns(uid) && request.resource.size < 25 * 1024 * 1024
+        && request.resource.contentType.matches('video/(mp4|webm|quicktime)');
+    }
+  }
+}
